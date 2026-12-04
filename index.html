@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="RAAS Redat station desk: add a bus and confirm bus departure.">
+  <title>RAAS | Redat Station Desk</title>
+  <link rel="icon" href="assets/raas-icon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="station-config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to station controls</a>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="RAAS Redat station home">
+        <img class="brand-mark-image" src="assets/raas-icon.png" alt="RAAS crown and R logo">
+        <span class="brand-name">RAAS <small>STATION OPERATIONS</small></span>
+      </a>
+      <div class="topbar-right">
+        <span class="role-chip"><span class="role-dot" aria-hidden="true"></span>REDAT</span>
+        <span class="local-chip">STATION DESK</span>
+      </div>
+    </header>
+
+    <main id="workspace">
+      <section class="station-panel" aria-labelledby="stationHeading">
+        <div class="station-left">
+          <div class="station-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M20 10.2c0 5.1-8 11.3-8 11.3S4 15.3 4 10.2a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.6" stroke="currentColor" stroke-width="1.7"/></svg>
+          </div>
+          <div class="station-copy">
+            <div class="eyebrow">CURRENT REDAT STATION</div>
+            <h1 id="stationHeading">Wukro Bus Station</h1>
+            <p id="stationLocation">Wukro · Tigray · Ethiopia</p>
+            <div class="location-status" id="locationStatus" role="status" aria-live="polite">
+              <span class="status-dot ok"></span><span>Fixed demo station profile · GPS is not used</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="intro">
+        <div>
+          <div class="eyebrow">RAAS · REDAT CONTROL</div>
+          <h2>Station operations<span class="hero-period">.</span></h2>
+          <p>Two actions. One simple station workflow.</p>
+        </div>
+        <div class="time-card">
+          <span class="time-label">LOCAL DEVICE TIME</span>
+          <time id="clockTime">--:--</time>
+          <span id="clockDate">Loading date</span>
+        </div>
+      </section>
+
+      <nav class="action-tabs" aria-label="Redat actions" role="tablist">
+        <button class="action-tab active" id="tabAdd" type="button" role="tab" aria-selected="true" aria-controls="panelAdd" data-tab="add">
+          <span class="tab-icon add-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </span>
+          <span class="tab-copy"><strong>ADD BUS</strong><small>Register a bus at this station</small></span>
+          <span class="tab-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="action-tab" id="tabDeparted" type="button" role="tab" aria-selected="false" aria-controls="panelDeparted" data-tab="departed" tabindex="-1">
+          <span class="tab-icon departed-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 16V6.8c0-.9.7-1.6 1.6-1.6h12.8c.9 0 1.6.7 1.6 1.6V16M3 13h16M7 19a1.7 1.7 0 1 0 0-3.4A1.7 1.7 0 0 0 7 19ZM17 19a1.7 1.7 0 1 0 0-3.4A1.7 1.7 0 0 0 17 19ZM19 9h2l1.5 3v4H19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="tab-copy"><strong>BUS DEPARTED</strong><small>Confirm that a bus has left</small></span>
+          <span class="tab-arrow" aria-hidden="true">→</span>
+        </button>
+      </nav>
+
+      <section class="workspace-panel active" id="panelAdd" role="tabpanel" aria-labelledby="tabAdd" data-panel="add">
+        <div class="panel-heading">
+          <div class="step-badge">01</div>
+          <div>
+            <div class="eyebrow">REGISTER DEPARTURE</div>
+            <h2>Add a bus</h2>
+            <p>Enter only the bus number. The station and trip information are handled centrally.</p>
+          </div>
+        </div>
+        <form id="addBusForm" novalidate>
+          <div class="form-grid">
+            <label class="field field-wide">
+              <span>Bus number <b aria-hidden="true">*</b></span>
+              <input id="busIdentifier" name="busIdentifier" type="text" maxlength="80" autocomplete="off" placeholder="Type the bus number" required>
+              <small>Free typing. Type any bus number. No preset list and no registration lookup in this demo.</small>
+            </label>
+          </div>
+          <div class="form-message" id="addBusMessage" role="status" aria-live="polite"></div>
+          <div class="form-footer">
+            <p><span class="required-mark">*</span> Required information</p>
+            <button class="primary-button" type="submit">
+              <span>Add bus to station</span><span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="workspace-panel" id="panelDeparted" role="tabpanel" aria-labelledby="tabDeparted" data-panel="departed" hidden>
+        <div class="panel-heading">
+          <div class="step-badge green-step">02</div>
+          <div>
+            <div class="eyebrow">DEPARTURE CONFIRMATION</div>
+            <h2>Bus departed</h2>
+            <p>Select the bus that has physically left this station, then confirm its departure.</p>
+          </div>
+        </div>
+        <div class="departure-content">
+          <label class="field" for="departedBusSelect">
+            <span>Select bus <b aria-hidden="true">*</b></span>
+            <select id="departedBusSelect">
+              <option value="">No buses available</option>
+            </select>
+          </label>
+          <div class="selected-bus-card" id="selectedBusCard" aria-live="polite">
+            <div class="selected-placeholder">
+              <span class="placeholder-icon" aria-hidden="true">▤</span>
+              <div><strong>Select a bus</strong><p>The bus number and station details will appear here.</p></div>
+            </div>
+          </div>
+          <div class="departure-warning">
+            <span class="warning-icon" aria-hidden="true">!</span>
+            <p>Confirm only after the bus has actually departed. This action records the departure and should not be used to announce that a bus is merely preparing to leave.</p>
+          </div>
+          <div class="confirm-row">
+            <span class="confirm-hint">The driver does not need to use this website.</span>
+            <button class="depart-button" id="confirmDepartBtn" type="button" disabled>
+              <span>CONFIRM BUS DEPARTED</span><span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="activity-panel" aria-labelledby="activityHeading">
+        <div class="activity-heading">
+          <div><div class="eyebrow">LOCAL DEMO RECORDS</div><h2 id="activityHeading">Recent bus activity</h2></div>
+          <span class="local-label"><span></span> Local preview</span>
+        </div>
+        <div id="activityList" class="activity-list">
+          <div class="empty-activity">No bus records yet. Add a bus to begin.</div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>RAAS · REDAT STATION DESK</span>
+        <span>WUKRO · TIGRAY · ETHIOPIA</span>
+      </footer>
+    </main>
+  </div>
+
+  <dialog class="confirm-dialog" id="confirmDialog" aria-labelledby="confirmTitle">
+    <div class="dialog-mark" aria-hidden="true">↗</div>
+    <div class="eyebrow">FINAL DEPARTURE CONFIRMATION</div>
+    <h2 id="confirmTitle">Confirm bus departed?</h2>
+    <p id="confirmDescription">You are about to record this bus as departed.</p>
+    <div class="dialog-actions">
+      <button class="secondary-button" id="cancelConfirmBtn" type="button">Go back</button>
+      <button class="depart-button" id="acceptConfirmBtn" type="button">Yes, bus departed</button>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
